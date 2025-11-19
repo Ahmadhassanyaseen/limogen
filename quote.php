@@ -9,10 +9,11 @@ $service_length = $_POST['service_length'] ?? '5';
 $passengers = $_POST['passengers'] ?? '20';
 $pickup_date = $_POST['pickup-date'] ?? date('Y-m-d');
 $vehicles = array();
-
+$devUrl = 'http://localhost/suitecrm7/index.php?entryPoint=CustomEntryPoint';
+$prodUrl = 'https://zabrin.xyz/limogen/index.php?entryPoint=CustomEntryPoint';
 if(isset($_POST) && !empty($_POST)){
 $data['action'] = "get_vehicles";
-$api_url = 'http://localhost/suitecrm7/index.php?entryPoint=CustomEntryPoint';
+$api_url = $devUrl;
 $curl = curl_init($api_url);
 curl_setopt($curl, CURLOPT_POST, true);
 curl_setopt($curl, CURLOPT_HEADER, false);
@@ -3142,7 +3143,7 @@ $iframe_src = "https://www.google.com/maps?q=from+{$pickup_encoded}+to+{$destina
                                      $category = str_replace("_", " ", $vehicle['vehicle_cetagory']);  
                                     ?>
                                     <div class="card" data-category="<?php echo htmlspecialchars($category); ?>">
-                                <img src="http://192.168.18.15/suitecrm7/index.php?entryPoint=vehicle_image&id=<?php echo $vehicle['id']; ?>&type=vehicle_xl" alt="" />
+                                <img src="https://zabrin.xyz/limogen/index.php?entryPoint=vehicle_image&id=<?php echo $vehicle['id']; ?>&type=vehicle_xl" alt="" />
                                 <div class="conthead">
                                 <div class="mini">
                                     <h3><?php echo $vehicle['name']; ?></h3>
@@ -3332,7 +3333,7 @@ quoteForm.addEventListener('submit', function(e) {
     formData.append('vehicle_id', currentVehicle.id);
     formData.append('action', 'save_lead');  // Or match your API's expected action
 
-    fetch('http://localhost/suitecrm7/index.php?entryPoint=CustomEntryPoint', {
+    fetch('https://zabrin.xyz/limogen/index.php?entryPoint=CustomEntryPoint', {
         method: 'POST',
         body: formData
     })
